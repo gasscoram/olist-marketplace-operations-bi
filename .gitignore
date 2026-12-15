@@ -1,0 +1,22 @@
+# 原始与处理后的大体积数据文件（仓库保留结构说明与复现脚本，不传原始 CSV/Excel）
+data/raw/*.csv
+data/processed/*.csv
+data/processed/*.xlsx
+
+# Power BI 本地机器缓存与安全签名文件
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json
+
+# Python 缓存与临时文件
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# 本地环境密钥与系统锁文件
+.env
+*.log
+.DS_Store
+Thumbs.db
+~$*
