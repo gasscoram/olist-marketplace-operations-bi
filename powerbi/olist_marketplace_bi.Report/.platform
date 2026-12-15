@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "olist_marketplace_bi"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "740f4bfc-e588-5d48-86cb-b0ae86b759a5"
+  }
+}

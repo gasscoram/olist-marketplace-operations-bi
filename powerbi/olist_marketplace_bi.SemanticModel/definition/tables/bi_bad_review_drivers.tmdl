@@ -1,0 +1,73 @@
+table bi_bad_review_drivers
+	lineageTag: 3bf2091d-0f8b-5d06-8931-99c94773c61d
+
+	column feature
+		dataType: string
+		lineageTag: b46a2af7-3311-5d60-8aaa-4e41434d171c
+		summarizeBy: none
+		sourceColumn: feature
+
+	column feature_cn
+		dataType: string
+		lineageTag: c919ec7c-6eff-567a-b16b-0ccf7c5f8af1
+		summarizeBy: none
+		sourceColumn: feature_cn
+
+	column coef
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 0716d05a-1be2-5c07-b3b6-92f873771da3
+		summarizeBy: average
+		sourceColumn: coef
+
+	column odds_ratio
+		dataType: double
+		formatString: 0.00
+		lineageTag: 4220f6e0-52f8-5c37-a8dc-062eb66314ba
+		summarizeBy: average
+		sourceColumn: odds_ratio
+
+	column or_ci_low
+		dataType: double
+		formatString: 0.00
+		lineageTag: 63819b8c-a8d8-5800-a1bf-a9cc9922d6fc
+		summarizeBy: average
+		sourceColumn: or_ci_low
+
+	column or_ci_high
+		dataType: double
+		formatString: 0.00
+		lineageTag: 85d322bd-b061-5cbc-8571-d7f3b720d618
+		summarizeBy: average
+		sourceColumn: or_ci_high
+
+	column p_value
+		dataType: double
+		formatString: 0.0000
+		lineageTag: e5918ae0-db48-56b7-8202-63bb24dc0101
+		summarizeBy: average
+		sourceColumn: p_value
+
+	column is_significant
+		dataType: string
+		lineageTag: 0da15590-3cde-5fd1-99b1-cbbd77a5598e
+		summarizeBy: none
+		sourceColumn: is_significant
+
+	column model_roc_auc
+		dataType: double
+		formatString: 0.0000
+		lineageTag: cdbbb71b-ef5b-55ae-8b70-1fab79496309
+		summarizeBy: average
+		sourceColumn: model_roc_auc
+
+	partition bi_bad_review_drivers = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\WeiRenXi\Desktop\workspace\olist-marketplace-operations-bi\data\processed\olist_bi_reporting_pack.xlsx"), null, true),
+				    Target_Sheet = Source{[Item="bi_bad_review_drivers",Kind="Sheet"]}[Data],
+				    PromotedHeaders = Table.PromoteHeaders(Target_Sheet, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"feature", type text}, {"feature_cn", type text}, {"coef", type number}, {"odds_ratio", type number}, {"or_ci_low", type number}, {"or_ci_high", type number}, {"p_value", type number}, {"is_significant", type text}, {"model_roc_auc", type number}})
+				in
+				    ChangedType

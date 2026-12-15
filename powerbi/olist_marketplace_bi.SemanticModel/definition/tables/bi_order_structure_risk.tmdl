@@ -1,0 +1,68 @@
+table bi_order_structure_risk
+	lineageTag: d75cd3be-2c35-59e8-ba6e-3896c7f048c0
+
+	column order_structure
+		dataType: string
+		lineageTag: e6d2732b-3682-5779-b7fd-63742c0fe422
+		summarizeBy: none
+		sourceColumn: order_structure
+
+	column orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: f21d3215-957a-5a85-9992-233bff071d2b
+		summarizeBy: sum
+		sourceColumn: orders
+
+	column avg_items
+		dataType: double
+		formatString: 0.00
+		lineageTag: 991a7f03-7ab5-5c48-8973-aff1855c092c
+		summarizeBy: average
+		sourceColumn: avg_items
+
+	column avg_price_brl
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: 9ccb674d-5e09-5f21-9b5b-d09a69326ac1
+		summarizeBy: average
+		sourceColumn: avg_price_brl
+
+	column avg_freight_brl
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: 311cfe9e-63e3-572b-bf8c-cdac17ac5433
+		summarizeBy: average
+		sourceColumn: avg_freight_brl
+
+	column late_rate_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: e8b64755-6969-5c58-9045-e806b40a6921
+		summarizeBy: average
+		sourceColumn: late_rate_pct
+
+	column avg_review_score
+		dataType: double
+		formatString: 0.00
+		lineageTag: 5ad729c3-15c5-58fc-883a-6b6c61efccd7
+		summarizeBy: average
+		sourceColumn: avg_review_score
+
+	column bad_review_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 737680c8-8d13-5505-8795-559cdabf0558
+		summarizeBy: average
+		sourceColumn: bad_review_pct
+
+	partition bi_order_structure_risk = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\WeiRenXi\Desktop\workspace\olist-marketplace-operations-bi\data\processed\olist_bi_reporting_pack.xlsx"), null, true),
+				    Target_Sheet = Source{[Item="bi_order_structure_risk",Kind="Sheet"]}[Data],
+				    PromotedHeaders = Table.PromoteHeaders(Target_Sheet, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"order_structure", type text}, {"orders", Int64.Type}, {"avg_items", type number}, {"avg_price_brl", type number}, {"avg_freight_brl", type number}, {"late_rate_pct", type number}, {"avg_review_score", type number}, {"bad_review_pct", type number}})
+				in
+				    ChangedType

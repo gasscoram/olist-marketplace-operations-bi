@@ -1,0 +1,198 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "2f9a513455f551fdbd25",
+  "position": {
+    "x": 30,
+    "y": 678,
+    "z": 9,
+    "height": 372,
+    "width": 1128,
+    "tabOrder": 9
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_eta_ml_benchmark"
+                    }
+                  },
+                  "Property": "model_name"
+                }
+              },
+              "queryRef": "bi_eta_ml_benchmark.model_name",
+              "nativeQueryRef": "model_name",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_eta_ml_benchmark"
+                    }
+                  },
+                  "Property": "mae_days"
+                }
+              },
+              "queryRef": "bi_eta_ml_benchmark.mae_days",
+              "nativeQueryRef": "mae_days",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_eta_ml_benchmark"
+                    }
+                  },
+                  "Property": "rmse_days"
+                }
+              },
+              "queryRef": "bi_eta_ml_benchmark.rmse_days",
+              "nativeQueryRef": "rmse_days",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_eta_ml_benchmark"
+                    }
+                  },
+                  "Property": "avg_promised_days"
+                }
+              },
+              "queryRef": "bi_eta_ml_benchmark.avg_promised_days",
+              "nativeQueryRef": "avg_promised_days",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_eta_ml_benchmark"
+                    }
+                  },
+                  "Property": "late_rate_pct"
+                }
+              },
+              "queryRef": "bi_eta_ml_benchmark.late_rate_pct",
+              "nativeQueryRef": "late_rate_pct",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'时间外推测试集（n=32,145）动态 ETA 模型对比明细'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'STKaiti'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#102A2C'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13.5D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

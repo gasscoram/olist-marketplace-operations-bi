@@ -1,0 +1,61 @@
+table bi_customer_frequency
+	lineageTag: 6ce2938d-5112-5568-b526-35224538191d
+
+	column freq_bucket
+		dataType: string
+		lineageTag: e9e080c8-24ae-5b43-901e-63bda9db9dea
+		summarizeBy: none
+		sourceColumn: freq_bucket
+
+	column user_cnt
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2db96d1d-b2d2-5964-b62c-558fa4e42e84
+		summarizeBy: sum
+		sourceColumn: user_cnt
+
+	column user_share_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: ff0dc068-ec99-554a-8ff0-af9d4a144099
+		summarizeBy: average
+		sourceColumn: user_share_pct
+
+	column total_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: ce635a96-79e5-5f8f-8985-2a710a722ac7
+		summarizeBy: sum
+		sourceColumn: total_orders
+
+	column total_gmv
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: 0e6569c8-8e19-53f0-a73b-5d1807e793e0
+		summarizeBy: sum
+		sourceColumn: total_gmv
+
+	column gmv_share_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 9283f786-b7fd-5e8d-a19d-6c5199278676
+		summarizeBy: average
+		sourceColumn: gmv_share_pct
+
+	column avg_ltv_brl
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: 176b8e89-452b-5514-ad60-15ef72f6acb9
+		summarizeBy: average
+		sourceColumn: avg_ltv_brl
+
+	partition bi_customer_frequency = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\WeiRenXi\Desktop\workspace\olist-marketplace-operations-bi\data\processed\olist_bi_reporting_pack.xlsx"), null, true),
+				    Target_Sheet = Source{[Item="bi_customer_frequency",Kind="Sheet"]}[Data],
+				    PromotedHeaders = Table.PromoteHeaders(Target_Sheet, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"freq_bucket", type text}, {"user_cnt", Int64.Type}, {"user_share_pct", type number}, {"total_orders", Int64.Type}, {"total_gmv", type number}, {"gmv_share_pct", type number}, {"avg_ltv_brl", type number}})
+				in
+				    ChangedType

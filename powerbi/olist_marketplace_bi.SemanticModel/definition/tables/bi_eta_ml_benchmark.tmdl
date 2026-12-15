@@ -1,0 +1,62 @@
+table bi_eta_ml_benchmark
+	lineageTag: 257a699a-6684-5abe-9749-19064ff24d5d
+
+	column model_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 02316484-0cdd-5215-9f02-4405ba1e99b1
+		summarizeBy: none
+		sourceColumn: model_order
+
+	column model_name
+		dataType: string
+		lineageTag: 23b41534-dedf-5d18-b1e1-fd62a886f2a3
+		sortByColumn: model_order
+		summarizeBy: none
+		sourceColumn: model_name
+
+	column mae_days
+		dataType: double
+		formatString: 0.00
+		lineageTag: 116fc85f-5317-5530-bed6-b307b5522732
+		summarizeBy: average
+		sourceColumn: mae_days
+
+	column rmse_days
+		dataType: double
+		formatString: 0.00
+		lineageTag: 93a57fbe-d3ba-52b2-a349-70bb96e3dfa4
+		summarizeBy: average
+		sourceColumn: rmse_days
+
+	column avg_promised_days
+		dataType: double
+		formatString: 0.00
+		lineageTag: 86e5fac3-a3ab-561b-aa3a-633dde1fb1cc
+		summarizeBy: average
+		sourceColumn: avg_promised_days
+
+	column avg_buffer_days
+		dataType: double
+		formatString: 0.00
+		lineageTag: 456be3f9-2bf8-5b7e-be56-71101bf24fca
+		summarizeBy: average
+		sourceColumn: avg_buffer_days
+
+	column late_rate_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: e9c95a91-d006-5a15-bdec-1d41ce4769e2
+		summarizeBy: average
+		sourceColumn: late_rate_pct
+
+	partition bi_eta_ml_benchmark = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\WeiRenXi\Desktop\workspace\olist-marketplace-operations-bi\data\processed\olist_bi_reporting_pack.xlsx"), null, true),
+				    Target_Sheet = Source{[Item="bi_eta_ml_benchmark",Kind="Sheet"]}[Data],
+				    PromotedHeaders = Table.PromoteHeaders(Target_Sheet, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"model_order", Int64.Type}, {"model_name", type text}, {"mae_days", type number}, {"rmse_days", type number}, {"avg_promised_days", type number}, {"avg_buffer_days", type number}, {"late_rate_pct", type number}})
+				in
+				    ChangedType

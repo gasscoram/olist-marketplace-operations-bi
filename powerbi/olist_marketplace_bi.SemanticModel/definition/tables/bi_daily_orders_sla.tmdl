@@ -1,0 +1,156 @@
+table bi_daily_orders_sla
+	lineageTag: 46f75bff-7f34-575f-aaa7-eb2eb2b007f2
+
+	column order_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: cd83c5ab-8d52-5ee7-9825-9c52b6035223
+		summarizeBy: none
+		sourceColumn: order_date
+
+	column order_year_month
+		dataType: string
+		lineageTag: b6e85b16-6aa1-5cd7-841a-8d3df1a248ef
+		summarizeBy: none
+		sourceColumn: order_year_month
+
+	column customer_state
+		dataType: string
+		lineageTag: 687afd97-722b-5be2-add1-800bf70e321e
+		summarizeBy: none
+		sourceColumn: customer_state
+
+	column delivery_route
+		dataType: string
+		lineageTag: 0b88d825-6c39-5158-90a7-96ab19bc1f6f
+		summarizeBy: none
+		sourceColumn: delivery_route
+
+	column primary_payment_type
+		dataType: string
+		lineageTag: a7c44dfb-3448-5883-89cf-15950ddcde5a
+		summarizeBy: none
+		sourceColumn: primary_payment_type
+
+	column orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1074db66-04ac-5714-a247-d31cc66eaec8
+		summarizeBy: sum
+		sourceColumn: orders
+
+	column delivered_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: c3adb5c0-3d6d-5bc7-b602-c7aac74f89c3
+		summarizeBy: sum
+		sourceColumn: delivered_orders
+
+	column late_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3e2f44f3-81f3-5004-8473-f0ebe862260e
+		summarizeBy: sum
+		sourceColumn: late_orders
+
+	column qualified_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: e8d15ea6-5f9d-5221-ad02-3a3f993b03bd
+		summarizeBy: sum
+		sourceColumn: qualified_orders
+
+	column item_gmv
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: d4d03ff7-d7a3-588b-acc4-feacf639a567
+		summarizeBy: sum
+		sourceColumn: item_gmv
+
+	column freight_total
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: 91d98787-e328-550c-bb58-02f97a293665
+		summarizeBy: sum
+		sourceColumn: freight_total
+
+	column qualified_gmv
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: 689cb6af-2b6c-5669-ab03-e7d1b6e4335d
+		summarizeBy: sum
+		sourceColumn: qualified_gmv
+
+	column payment_total
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: 2c3d8f17-3b1e-5527-9e96-729595a68255
+		summarizeBy: sum
+		sourceColumn: payment_total
+
+	column reviewed_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4abedc23-b48b-56fb-9512-8b086ff12255
+		summarizeBy: sum
+		sourceColumn: reviewed_orders
+
+	column bad_review_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2c351cf5-e347-5230-b781-303ba12328b7
+		summarizeBy: sum
+		sourceColumn: bad_review_orders
+
+	column five_star_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: b451d0af-fd36-5e4c-a207-a23724ac0be2
+		summarizeBy: sum
+		sourceColumn: five_star_orders
+
+	column score_sum
+		dataType: double
+		formatString: 0
+		lineageTag: e69b73fb-35a2-5ba3-97f8-d094ecf87ffd
+		summarizeBy: sum
+		sourceColumn: score_sum
+
+	column delivery_days_sum
+		dataType: double
+		formatString: 0
+		lineageTag: 53d7d39a-ed5e-50ab-b520-0ee30583d280
+		summarizeBy: sum
+		sourceColumn: delivery_days_sum
+
+	column delivery_days_cnt
+		dataType: int64
+		formatString: #,0
+		lineageTag: b49ed2df-03cb-5a8c-9761-643ee4a4674a
+		summarizeBy: sum
+		sourceColumn: delivery_days_cnt
+
+	column late_delay_days_sum
+		dataType: double
+		formatString: 0
+		lineageTag: e55905b3-a5c4-51d3-96e2-9edca2a731da
+		summarizeBy: sum
+		sourceColumn: late_delay_days_sum
+
+	column late_delay_days_cnt
+		dataType: int64
+		formatString: #,0
+		lineageTag: 69c0571f-e671-5d2a-814d-c5f7772892f6
+		summarizeBy: sum
+		sourceColumn: late_delay_days_cnt
+
+	partition bi_daily_orders_sla = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\WeiRenXi\Desktop\workspace\olist-marketplace-operations-bi\data\processed\olist_bi_reporting_pack.xlsx"), null, true),
+				    Target_Sheet = Source{[Item="bi_daily_orders_sla",Kind="Sheet"]}[Data],
+				    PromotedHeaders = Table.PromoteHeaders(Target_Sheet, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"order_date", type date}, {"order_year_month", type text}, {"customer_state", type text}, {"delivery_route", type text}, {"primary_payment_type", type text}, {"orders", Int64.Type}, {"delivered_orders", Int64.Type}, {"late_orders", Int64.Type}, {"qualified_orders", Int64.Type}, {"item_gmv", type number}, {"freight_total", type number}, {"qualified_gmv", type number}, {"payment_total", type number}, {"reviewed_orders", Int64.Type}, {"bad_review_orders", Int64.Type}, {"five_star_orders", Int64.Type}, {"score_sum", type number}, {"delivery_days_sum", type number}, {"delivery_days_cnt", Int64.Type}, {"late_delay_days_sum", type number}, {"late_delay_days_cnt", Int64.Type}})
+				in
+				    ChangedType

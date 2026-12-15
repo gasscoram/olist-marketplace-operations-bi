@@ -1,0 +1,80 @@
+table bi_logistics_corridors
+	lineageTag: c8471bc4-3ec2-5c07-bbe6-9330bf9d1aaf
+
+	column corridor
+		dataType: string
+		lineageTag: ac7294a6-4c03-5ea5-98f2-890b738a6f94
+		summarizeBy: none
+		sourceColumn: corridor
+
+	column seller_state
+		dataType: string
+		lineageTag: 417f5f13-a177-5381-9e1e-d6d10c119d52
+		summarizeBy: none
+		sourceColumn: seller_state
+
+	column customer_state
+		dataType: string
+		lineageTag: a7fc2c75-5cc2-579b-b0d3-7dd1dc35e400
+		summarizeBy: none
+		sourceColumn: customer_state
+
+	column corridor_km
+		dataType: double
+		formatString: #,0.0
+		lineageTag: bf11414b-d68e-5ed6-b0b9-4fb69d307133
+		summarizeBy: average
+		sourceColumn: corridor_km
+
+	column orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8036f638-ee0f-57a4-92f8-2a3d0f7a0f97
+		summarizeBy: sum
+		sourceColumn: orders
+
+	column avg_delivery_days
+		dataType: double
+		formatString: 0.00
+		lineageTag: 541d30a3-a8d3-5708-8139-8feebf73fdac
+		summarizeBy: average
+		sourceColumn: avg_delivery_days
+
+	column late_rate_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 60e1745a-ab0b-59fd-af7f-4cde4129d0d7
+		summarizeBy: average
+		sourceColumn: late_rate_pct
+
+	column avg_freight_brl
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: 3a546b34-0c6c-5ac5-a02b-01cd5bf76b31
+		summarizeBy: average
+		sourceColumn: avg_freight_brl
+
+	column bad_review_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: daf12bb4-ef1f-53b3-b187-4e0ff18ca4ae
+		summarizeBy: average
+		sourceColumn: bad_review_pct
+
+	column gmv_brl
+		dataType: double
+		formatString: "R$" #,0
+		lineageTag: 841b1585-fc7a-5f05-937f-a5da1d30c559
+		summarizeBy: sum
+		sourceColumn: gmv_brl
+
+	partition bi_logistics_corridors = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\WeiRenXi\Desktop\workspace\olist-marketplace-operations-bi\data\processed\olist_bi_reporting_pack.xlsx"), null, true),
+				    Target_Sheet = Source{[Item="bi_logistics_corridors",Kind="Sheet"]}[Data],
+				    PromotedHeaders = Table.PromoteHeaders(Target_Sheet, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"corridor", type text}, {"seller_state", type text}, {"customer_state", type text}, {"corridor_km", type number}, {"orders", Int64.Type}, {"avg_delivery_days", type number}, {"late_rate_pct", type number}, {"avg_freight_brl", type number}, {"bad_review_pct", type number}, {"gmv_brl", type number}})
+				in
+				    ChangedType

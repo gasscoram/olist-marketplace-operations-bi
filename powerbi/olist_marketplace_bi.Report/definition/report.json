@@ -1,0 +1,105 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU12",
+      "reportVersionAtImport": {
+        "visual": "2.16.0",
+        "report": "3.5.0",
+        "page": "2.4.0"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "OlistExecutiveTheme.json",
+      "reportVersionAtImport": {
+        "visual": "2.16.0",
+        "report": "3.5.0",
+        "page": "2.4.0"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU12",
+          "path": "BaseThemes/Fluent2-CY26SU12.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "OlistExecutiveTheme.json",
+          "path": "OlistExecutiveTheme.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "bg_page1_overview.png",
+          "path": "bg_page1_overview.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_page2_sla.png",
+          "path": "bg_page2_sla.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_page3_category.png",
+          "path": "bg_page3_category.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_page4_nlp.png",
+          "path": "bg_page4_nlp.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_page5_retention.png",
+          "path": "bg_page5_retention.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_page6_seller_impact.png",
+          "path": "bg_page6_seller_impact.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_page7_corridor_ml.png",
+          "path": "bg_page7_corridor_ml.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

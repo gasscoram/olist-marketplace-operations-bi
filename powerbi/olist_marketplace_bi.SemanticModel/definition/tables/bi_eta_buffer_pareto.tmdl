@@ -1,0 +1,75 @@
+table bi_eta_buffer_pareto
+	lineageTag: c507630c-133a-543f-8d37-b59bdbb33466
+
+	column customer_state
+		dataType: string
+		lineageTag: 28ff5121-71cd-5aee-89fc-8c2cb5aa72df
+		summarizeBy: none
+		sourceColumn: customer_state
+
+	column delivered_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5663187c-3eaf-5ed0-a6a9-b2e92f57516f
+		summarizeBy: sum
+		sourceColumn: delivered_orders
+
+	column avg_eta_promised_days
+		dataType: double
+		formatString: 0.00
+		lineageTag: 0b9161cc-3710-5d67-86e2-ae5e600dede3
+		summarizeBy: average
+		sourceColumn: avg_eta_promised_days
+
+	column avg_actual_days
+		dataType: double
+		formatString: 0.00
+		lineageTag: b9aecad4-681c-582d-b9b7-33e570ea126b
+		summarizeBy: average
+		sourceColumn: avg_actual_days
+
+	column avg_buffer_days
+		dataType: double
+		formatString: 0.00
+		lineageTag: 48f2733e-4aac-5817-ba15-f7bb03f34f2e
+		summarizeBy: average
+		sourceColumn: avg_buffer_days
+
+	column late_rate_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: aef9d61f-6909-5030-afcd-c3738990c0d1
+		summarizeBy: average
+		sourceColumn: late_rate_pct
+
+	column seller_gini
+		dataType: double
+		formatString: 0.0000
+		lineageTag: dcf32194-ded4-5ff4-822f-394ff89a7417
+		summarizeBy: average
+		sourceColumn: seller_gini
+
+	column pareto_80_cat_cnt
+		dataType: int64
+		formatString: 0
+		lineageTag: 19a72d5f-d3b5-5db8-af0a-1eb115a668fe
+		summarizeBy: average
+		sourceColumn: pareto_80_cat_cnt
+
+	column total_cat_cnt
+		dataType: int64
+		formatString: 0
+		lineageTag: a4c26365-52a3-5c7c-88d6-4e523a5a6a02
+		summarizeBy: average
+		sourceColumn: total_cat_cnt
+
+	partition bi_eta_buffer_pareto = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\WeiRenXi\Desktop\workspace\olist-marketplace-operations-bi\data\processed\olist_bi_reporting_pack.xlsx"), null, true),
+				    Target_Sheet = Source{[Item="bi_eta_buffer_pareto",Kind="Sheet"]}[Data],
+				    PromotedHeaders = Table.PromoteHeaders(Target_Sheet, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"customer_state", type text}, {"delivered_orders", Int64.Type}, {"avg_eta_promised_days", type number}, {"avg_actual_days", type number}, {"avg_buffer_days", type number}, {"late_rate_pct", type number}, {"seller_gini", type number}, {"pareto_80_cat_cnt", Int64.Type}, {"total_cat_cnt", Int64.Type}})
+				in
+				    ChangedType

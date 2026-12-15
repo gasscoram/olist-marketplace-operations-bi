@@ -1,0 +1,349 @@
+table 核心指标
+	lineageTag: 48fa1253-8ad9-56c9-b667-d9d44818e7cf
+
+	measure 订单总数 = SUM('bi_daily_orders_sla'[orders])
+		formatString: #,0
+		lineageTag: 19151a9b-435a-5af8-8b8d-9830d9a5f0df
+
+	measure 已签收订单数 = SUM('bi_daily_orders_sla'[delivered_orders])
+		formatString: #,0
+		lineageTag: e78e78c8-87a5-52cd-af49-b69873175524
+
+	measure 逾期订单数 = SUM('bi_daily_orders_sla'[late_orders])
+		formatString: #,0
+		lineageTag: 21bed14a-006d-5f11-8540-4d1a84ed907c
+
+	measure 北极星合格订单数 = SUM('bi_daily_orders_sla'[qualified_orders])
+		formatString: #,0
+		lineageTag: 13594775-15d0-5502-80e0-1f2f054e4573
+
+	measure 总商品GMV = SUM('bi_daily_orders_sla'[item_gmv])
+		formatString: "R$" #,0
+		lineageTag: a98e95bb-87e2-5a53-a63b-72ea4bc96723
+
+	measure 合格GMV = SUM('bi_daily_orders_sla'[qualified_gmv])
+		formatString: "R$" #,0
+		lineageTag: ba673bf4-03a7-5365-99d9-a22dc2b49777
+
+	measure 合格GMV占比 = DIVIDE([合格GMV], [总商品GMV], 0)
+		formatString: 0.00%
+		lineageTag: 6006f0ad-1c0c-5ac3-b103-f4df43bb41d9
+
+	measure 签收逾期率 = DIVIDE([逾期订单数], [已签收订单数], 0)
+		formatString: 0.00%
+		lineageTag: 285cf891-f84e-547c-b796-cd8716e086ab
+
+	measure 全站差评率 = DIVIDE(SUM('bi_daily_orders_sla'[bad_review_orders]), SUM('bi_daily_orders_sla'[reviewed_orders]), 0)
+		formatString: 0.00%
+		lineageTag: ea3e1922-e535-5e67-8cd8-39fdc3547864
+
+	measure 全站五星好评率 = DIVIDE(SUM('bi_daily_orders_sla'[five_star_orders]), SUM('bi_daily_orders_sla'[reviewed_orders]), 0)
+		formatString: 0.00%
+		lineageTag: 4cd51e97-713d-5efd-8efa-c8bb6b49833d
+
+	measure 全站平均评分 = DIVIDE(SUM('bi_daily_orders_sla'[score_sum]), SUM('bi_daily_orders_sla'[reviewed_orders]), 0)
+		formatString: 0.00
+		lineageTag: 87a70eea-01d9-5a48-9211-f8de32003522
+
+	measure 平均配送天数 = DIVIDE(SUM('bi_daily_orders_sla'[delivery_days_sum]), SUM('bi_daily_orders_sla'[delivery_days_cnt]), 0)
+		formatString: 0.00
+		lineageTag: 04d567c1-1b79-5e1c-b29f-336a6aa207a5
+
+	measure 平均逾期天数 = DIVIDE(SUM('bi_daily_orders_sla'[late_delay_days_sum]), SUM('bi_daily_orders_sla'[late_delay_days_cnt]), 0)
+		formatString: 0.00
+		lineageTag: f735106a-50ff-54f5-b362-c8bb85e10265
+
+	measure 总运费金额 = SUM('bi_daily_orders_sla'[freight_total])
+		formatString: "R$" #,0
+		lineageTag: cda30187-9256-5f05-90eb-eb09b1928ba2
+
+	measure 跨州履约GMV = CALCULATE([总商品GMV], 'bi_daily_orders_sla'[delivery_route] = "跨州履约")
+		formatString: "R$" #,0
+		lineageTag: 1b473491-61a9-52fa-9813-82986d02a35b
+
+	measure 时效区间订单数 = SUM('bi_sla_delay_buckets'[orders])
+		formatString: #,0
+		lineageTag: 741feb3c-e657-5f2c-9903-daeb9231e44a
+
+	measure 时效区间差评率 = AVERAGE('bi_sla_delay_buckets'[bad_review_1_2_pct])
+		formatString: 0.00
+		lineageTag: ce3bb73d-dace-503e-ba32-a469e91cb364
+
+	measure 时效区间均分 = AVERAGE('bi_sla_delay_buckets'[avg_review_score])
+		formatString: 0.00
+		lineageTag: 5cf0b809-d5b8-5e8c-865b-15dd44217479
+
+	measure 时效区间五星率 = AVERAGE('bi_sla_delay_buckets'[five_star_rate_pct])
+		formatString: 0.00
+		lineageTag: 44743efd-e873-5d0c-8a32-64b1be844027
+
+	measure 逾期归因订单数 = SUM('bi_late_root_cause'[late_orders])
+		formatString: #,0
+		lineageTag: 1da600e1-bbb6-5620-bad1-413b37e971d7
+
+	measure 逾期归因占比 = AVERAGE('bi_late_root_cause'[share_pct])
+		formatString: 0.00
+		lineageTag: 23212482-3e76-5f3e-a7c4-a72062c664f6
+
+	measure 承运商干线延迟占比 = DIVIDE(CALCULATE(SUM('bi_late_root_cause'[late_orders]), 'bi_late_root_cause'[late_root_cause] = "仅承运商干线延迟（商家按时交运）"), SUM('bi_late_root_cause'[late_orders]), 0)
+		formatString: 0.00%
+		lineageTag: 6f5fce01-3b50-5454-9aa5-13db90124207
+
+	measure 州属签收订单数 = SUM('bi_state_logistics'[delivered_orders])
+		formatString: #,0
+		lineageTag: 7bf9ab33-b626-5131-be4b-828b018146dc
+
+	measure 州属逾期率 = AVERAGE('bi_state_logistics'[late_rate_pct])
+		formatString: 0.00
+		lineageTag: bbbf4b9a-e2a4-5636-94e0-4809d7173f34
+
+	measure 州属差评率 = AVERAGE('bi_state_logistics'[bad_review_1_2_pct])
+		formatString: 0.00
+		lineageTag: a9471c0c-1fca-504c-9015-ac319b4e833a
+
+	measure 州属均运费 = AVERAGE('bi_state_logistics'[avg_freight_brl])
+		formatString: "R$" #,0.00
+		lineageTag: 0550c3ca-6026-52ce-a641-645558cd7911
+
+	measure 州属均交付天数 = AVERAGE('bi_state_logistics'[avg_delivery_days])
+		formatString: 0.00
+		lineageTag: 493dca60-8551-54e7-a989-cef39a752bc5
+
+	measure 类目售出件数 = SUM('bi_category_daily'[item_cnt])
+		formatString: #,0
+		lineageTag: 34ef5e25-54e5-5de2-9146-cf53234715de
+
+	measure 类目商品GMV = SUM('bi_category_daily'[item_gmv])
+		formatString: "R$" #,0
+		lineageTag: 1c88b499-372d-5cff-be41-e9d57d4baeaa
+
+	measure 类目合格GMV = SUM('bi_category_daily'[qualified_gmv])
+		formatString: "R$" #,0
+		lineageTag: b7318d24-1c5e-5e4d-afd7-3f6d84706312
+
+	measure 类目合格率 = DIVIDE([类目合格GMV], [类目商品GMV], 0)
+		formatString: 0.00%
+		lineageTag: d6ba458e-ee4c-5fa0-8c55-108292dad1bb
+
+	measure 类目逾期率 = DIVIDE(SUM('bi_category_daily'[late_items]), SUM('bi_category_daily'[delivered_items]), 0)
+		formatString: 0.00%
+		lineageTag: 39788b90-4e45-5600-944e-29350cdaa1b8
+
+	measure 类目差评率 = DIVIDE(SUM('bi_category_daily'[bad_review_items]), SUM('bi_category_daily'[reviewed_items]), 0)
+		formatString: 0.00%
+		lineageTag: 2b399843-b49b-5027-9a48-dcaa3317f857
+
+	measure 类目平均评分 = DIVIDE(SUM('bi_category_daily'[score_sum]), SUM('bi_category_daily'[reviewed_items]), 0)
+		formatString: 0.00
+		lineageTag: 7b0d07f9-9af1-5153-a1c2-c43f21201f0b
+
+	measure NLP文字差评数 = SUM('bi_nlp_summary'[review_cnt])
+		formatString: #,0
+		lineageTag: 1c6f0290-6619-516c-b882-03efc2476294
+
+	measure 差评归因占比 = AVERAGE('bi_nlp_summary'[share_pct])
+		formatString: 0.00
+		lineageTag: 5808f4ec-b775-5da8-a4d0-8b4d4cc91878
+
+	measure 物流延迟主因占比 = DIVIDE(CALCULATE(SUM('bi_nlp_summary'[review_cnt]), 'bi_nlp_summary'[complaint_reason] = "物流延迟/未送达"), SUM('bi_nlp_summary'[review_cnt]), 0)
+		formatString: 0.00%
+		lineageTag: 266ec2c0-3797-542d-aa68-d45b8078878e
+
+	measure 差评关联逾期率 = AVERAGE('bi_nlp_summary'[late_delivery_rate_pct])
+		formatString: 0.00
+		lineageTag: acbd9248-5ddc-55f3-8f02-dbbedb17ef4f
+
+	measure 差评平均客单价 = AVERAGE('bi_nlp_summary'[avg_order_gmv])
+		formatString: "R$" #,0.00
+		lineageTag: f3fac368-cd14-536c-be03-5afec3c749f5
+
+	measure NLP平均情绪分 = AVERAGE('bi_nlp_summary'[avg_sentiment_score])
+		formatString: 0.000
+		lineageTag: 11933972-23d5-5efe-9c48-26e68a8aeb65
+
+	measure 同期群新增人数 = SUM('bi_cohort_retention'[cohort_users])
+		formatString: #,0
+		lineageTag: ce4f913d-4094-518c-a434-9f63403755e4
+
+	measure M1留存率 = AVERAGE('bi_cohort_retention'[m1_pct])
+		formatString: 0.00
+		lineageTag: df43e563-bc19-5bd8-a15e-91f4c3b9ea53
+
+	measure M2留存率 = AVERAGE('bi_cohort_retention'[m2_pct])
+		formatString: 0.00
+		lineageTag: e7263613-41d0-5797-9dc6-32fb1f7d7016
+
+	measure M3留存率 = AVERAGE('bi_cohort_retention'[m3_pct])
+		formatString: 0.00
+		lineageTag: 17bc879d-29de-553b-a5b4-ddaec59a65c0
+
+	measure M6留存率 = AVERAGE('bi_cohort_retention'[m6_pct])
+		formatString: 0.00
+		lineageTag: f680c536-02ca-58d6-90e3-cccef88138fc
+
+	measure 自然人总数 = SUM('bi_customer_frequency'[user_cnt])
+		formatString: #,0
+		lineageTag: 3ded1e76-89b0-5ab7-b712-72e91a865fab
+
+	measure 复购客户占比 = DIVIDE(CALCULATE(SUM('bi_customer_frequency'[user_cnt]), 'bi_customer_frequency'[freq_bucket] <> "1_单次购买客户"), SUM('bi_customer_frequency'[user_cnt]), 0)
+		formatString: 0.00%
+		lineageTag: 31ca4862-7381-5200-ab24-b3a015c169e9
+
+	measure 复购客户GMV占比 = DIVIDE(CALCULATE(SUM('bi_customer_frequency'[total_gmv]), 'bi_customer_frequency'[freq_bucket] <> "1_单次购买客户"), SUM('bi_customer_frequency'[total_gmv]), 0)
+		formatString: 0.00%
+		lineageTag: 6250975b-7bec-50d2-a91e-25c3b95f65e5
+
+	measure 分层用户数 = SUM('bi_customer_frequency'[user_cnt])
+		formatString: #,0
+		lineageTag: 972e4caf-6284-5e8b-a2e6-2ab248185089
+
+	measure 分层LTV = AVERAGE('bi_customer_frequency'[avg_ltv_brl])
+		formatString: "R$" #,0.00
+		lineageTag: b4f0683f-2bca-570b-837d-552d06a8a603
+
+	measure 卖家总数 = DISTINCTCOUNT('bi_seller_scorecard'[seller_id])
+		formatString: #,0
+		lineageTag: ed046b58-a4ee-5c0e-bcb2-33df1c015eb4
+
+	measure 高风险卖家数 = CALCULATE(DISTINCTCOUNT('bi_seller_scorecard'[seller_id]), 'bi_seller_scorecard'[risk_level] = "高风险")
+		formatString: #,0
+		lineageTag: 8c69e31e-95fc-5fa4-9351-0d475150e1d4
+
+	measure 卖家总GMV = SUM('bi_seller_scorecard'[seller_gmv])
+		formatString: "R$" #,0
+		lineageTag: 2cd7011f-9268-53cf-9c65-a3bd46b9021f
+
+	measure 卖家合格GMV = SUM('bi_seller_scorecard'[qualified_gmv])
+		formatString: "R$" #,0
+		lineageTag: e2f2eeab-9ea2-5ac4-b482-f3295ecf91fd
+
+	measure 卖家合格率 = DIVIDE([卖家合格GMV], [卖家总GMV], 0)
+		formatString: 0.00%
+		lineageTag: 8469d36f-63b7-5c00-9c86-55e1650a0d50
+
+	measure 卖家签收逾期率 = DIVIDE(SUM('bi_seller_scorecard'[late_orders]), SUM('bi_seller_scorecard'[delivered_orders]), 0)
+		formatString: 0.00%
+		lineageTag: 4c8d6963-2ed2-5281-b2c5-3f1bd9bb8b11
+
+	measure 卖家差评率 = DIVIDE(SUM('bi_seller_scorecard'[bad_review_orders]), SUM('bi_seller_scorecard'[reviewed_orders]), 0)
+		formatString: 0.00%
+		lineageTag: b6f4faea-4f32-5105-910c-84c184f2c0c1
+
+	measure 基准年化合格GMV增量 = SUM('bi_impact_sizing'[base_uplift_brl])
+		formatString: "R$" #,0
+		lineageTag: dedb6e18-9208-56af-9a34-f38d76e03ea9
+
+	measure 保守年化合格GMV增量 = SUM('bi_impact_sizing'[conservative_uplift_brl])
+		formatString: "R$" #,0
+		lineageTag: e4ef16bf-fbac-53dd-b83e-99508fdd4ef8
+
+	measure 乐观年化合格GMV增量 = SUM('bi_impact_sizing'[optimistic_uplift_brl])
+		formatString: "R$" #,0
+		lineageTag: ff9e5ff6-b4e6-54a0-8540-b97f9fdf247b
+
+	measure RFM客户数 = SUM('bi_rfm_segments'[user_cnt])
+		formatString: #,0
+		lineageTag: ab92b5a0-ed51-59ea-8376-6b1f52be8e87
+
+	measure RFM销售GMV = SUM('bi_rfm_segments'[total_gmv_brl])
+		formatString: "R$" #,0
+		lineageTag: a633acb0-f014-544c-b1bf-60a1a4dfd49d
+
+	measure 差评比值比OR = AVERAGE('bi_bad_review_drivers'[odds_ratio])
+		formatString: 0.00
+		lineageTag: 6b11b118-04a9-57f4-b6ba-d5a2a79d3c30
+
+	measure 模型ROC_AUC = AVERAGE('bi_bad_review_drivers'[model_roc_auc])
+		formatString: 0.000
+		lineageTag: 23606118-8b25-5050-b845-06ef0760f2fa
+
+	measure ETA承诺均天数 = AVERAGE('bi_eta_buffer_pareto'[avg_eta_promised_days])
+		formatString: 0.00
+		lineageTag: ef160c2e-6cdc-53b5-b047-3a0fa70195e4
+
+	measure 实际交付均天数 = AVERAGE('bi_eta_buffer_pareto'[avg_actual_days])
+		formatString: 0.00
+		lineageTag: ecf115a7-e8ae-5292-8522-8c6012cf2241
+
+	measure ETA安全缓冲天数 = AVERAGE('bi_eta_buffer_pareto'[avg_buffer_days])
+		formatString: 0.00
+		lineageTag: dff8094b-f413-56f4-bb86-aa83f20b19a9
+
+	measure 卖家GMV基尼系数 = AVERAGE('bi_eta_buffer_pareto'[seller_gini])
+		formatString: 0.0000
+		lineageTag: 200a0c8a-78da-569a-9dc4-93611c9160dc
+
+	measure 跨卖家拆单订单数 = CALCULATE(SUM('bi_order_structure_risk'[orders]), 'bi_order_structure_risk'[order_structure] = "跨卖家拆单 (>=2卖家)")
+		formatString: #,0
+		lineageTag: ede04116-c161-596a-8ac5-692ebdc40894
+
+	measure 跨卖家拆单差评率 = CALCULATE(AVERAGE('bi_order_structure_risk'[bad_review_pct]), 'bi_order_structure_risk'[order_structure] = "跨卖家拆单 (>=2卖家)")
+		formatString: 0.00
+		lineageTag: f6ac4eea-fca8-5d05-9024-b1cea59a8907
+
+	measure 跨卖家拆单逾期率 = CALCULATE(AVERAGE('bi_order_structure_risk'[late_rate_pct]), 'bi_order_structure_risk'[order_structure] = "跨卖家拆单 (>=2卖家)")
+		formatString: 0.00
+		lineageTag: 872a360e-4396-5eac-a9d7-b3522c7618ab
+
+	measure SP至RJ干线逾期率 = CALCULATE(AVERAGE('bi_logistics_corridors'[late_rate_pct]), 'bi_logistics_corridors'[corridor] = "SP->RJ")
+		formatString: 0.00
+		lineageTag: 9d8ab448-70bd-577f-a7b4-252d52ab790d
+
+	measure 超重件差评率 = CALCULATE(AVERAGE('bi_product_weight_sla'[bad_review_pct]), 'bi_product_weight_sla'[weight_band] = ">15kg 超重件")
+		formatString: 0.00
+		lineageTag: c43d7bdb-b87d-5086-bffc-eaa233b59631
+
+	measure 轻小件运费货值比 = CALCULATE(AVERAGE('bi_product_weight_sla'[freight_to_price_pct]), 'bi_product_weight_sla'[weight_band] = "<=0.5kg 轻小件")
+		formatString: 0.00
+		lineageTag: e69f67e0-7c44-5412-8f02-7129bd77d685
+
+	measure 动态P85预测MAE = CALCULATE(AVERAGE('bi_eta_ml_benchmark'[mae_days]), 'bi_eta_ml_benchmark'[model_name] = "QuantReg P85 动态SLA")
+		formatString: 0.00
+		lineageTag: 95f99964-7a43-5010-8c63-3f9341c9cac7
+
+	measure 官方ETA预测MAE = CALCULATE(AVERAGE('bi_eta_ml_benchmark'[mae_days]), 'bi_eta_ml_benchmark'[model_name] = "Olist 官方 ETA")
+		formatString: 0.00
+		lineageTag: f73455af-93a2-5264-a93c-fbb075efa02e
+
+	measure 动态P85逾期率 = CALCULATE(AVERAGE('bi_eta_ml_benchmark'[late_rate_pct]), 'bi_eta_ml_benchmark'[model_name] = "QuantReg P85 动态SLA")
+		formatString: 0.00
+		lineageTag: 8831049a-d86a-501c-8791-59accd7be4d0
+
+	measure 清退后最优平台净利 = MAX('bi_seller_pnl_curve'[platform_net_profit_brl])
+		formatString: "R$" #,0
+		lineageTag: c369ec56-7840-5609-a7d8-a7857ec60dda
+
+	measure 走廊签收逾期率 = AVERAGE('bi_logistics_corridors'[late_rate_pct])
+		formatString: 0.00
+		lineageTag: ed43e5a2-92e3-5106-b858-d3fc1320d49b
+
+	measure 拆包结构差评率 = AVERAGE('bi_order_structure_risk'[bad_review_pct])
+		formatString: 0.00
+		lineageTag: 26f68797-ec9a-51b8-8830-c733b478cba9
+
+	measure 拆包结构逾期率 = AVERAGE('bi_order_structure_risk'[late_rate_pct])
+		formatString: 0.00
+		lineageTag: 9a0174b0-0920-5d16-ad12-96b6d11549ad
+
+	measure 平台净贡献(R$) = AVERAGE('bi_seller_pnl_curve'[platform_net_profit_brl])
+		formatString: "R$" #,0
+		lineageTag: 989c3944-8323-54da-9548-7b2771449c6b
+
+	measure 高分期客单均价 = CALCULATE(AVERAGE('bi_freight_payment_summary'[metric_value]), 'bi_freight_payment_summary'[dimension] = "信用卡分期与支付", 'bi_freight_payment_summary'[bucket] = "4_信用卡7~10期")
+		formatString: "R$" #,0.00
+		lineageTag: 4a115936-8180-5c25-8197-ce85cdde3f8b
+
+	column _占位列
+		dataType: string
+		isHidden
+		lineageTag: e26034a3-0e45-5210-8e7c-6fa46e8ae4d3
+		summarizeBy: none
+		sourceColumn: _占位列
+
+	partition 核心指标 = m
+		mode: import
+		source =
+				let
+				    Source = #table({"_占位列"}, {{"Measures"}})
+				in
+				    Source

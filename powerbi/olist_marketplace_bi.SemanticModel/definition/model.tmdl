@@ -1,0 +1,36 @@
+model Model
+	culture: zh-CN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: zh-CN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table bi_dim_date
+ref table bi_daily_orders_sla
+ref table bi_category_daily
+ref table bi_seller_scorecard
+ref table bi_sla_delay_buckets
+ref table bi_late_root_cause
+ref table bi_state_logistics
+ref table bi_cohort_retention
+ref table bi_customer_frequency
+ref table bi_nlp_summary
+ref table bi_impact_sizing
+ref table bi_rfm_segments
+ref table bi_freight_payment_summary
+ref table bi_bad_review_drivers
+ref table bi_eta_buffer_pareto
+ref table bi_logistics_corridors
+ref table bi_order_structure_risk
+ref table bi_product_weight_sla
+ref table bi_eta_ml_benchmark
+ref table bi_seller_pnl_curve
+ref table '核心指标'
+
+ref cultureInfo zh-CN

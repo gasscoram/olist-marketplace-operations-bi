@@ -1,0 +1,55 @@
+table bi_dim_date
+	lineageTag: cfa165b5-9039-5380-adc4-271e97e2be5b
+	dataCategory: Time
+
+	column date_key
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 08421744-78a6-5b89-9987-62cda7e505cf
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column year_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 31e06300-5196-5215-aec6-b36744326c09
+		summarizeBy: none
+		sourceColumn: year_num
+
+	column quarter_num
+		dataType: int64
+		formatString: 0
+		lineageTag: d23d3fce-7207-5a87-b89f-80237770e709
+		summarizeBy: none
+		sourceColumn: quarter_num
+
+	column month_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 7be30b28-e64b-5f86-9f43-276d366f0f7f
+		summarizeBy: none
+		sourceColumn: month_num
+
+	column year_month_str
+		dataType: string
+		lineageTag: fbb70043-a21e-5a4f-bd84-b01354c49374
+		summarizeBy: none
+		sourceColumn: year_month_str
+
+	column weekday_cn
+		dataType: string
+		lineageTag: 1ec952c8-00e1-5a08-8709-60d3cd589158
+		summarizeBy: none
+		sourceColumn: weekday_cn
+
+	partition bi_dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\WeiRenXi\Desktop\workspace\olist-marketplace-operations-bi\data\processed\olist_bi_reporting_pack.xlsx"), null, true),
+				    Target_Sheet = Source{[Item="bi_dim_date",Kind="Sheet"]}[Data],
+				    PromotedHeaders = Table.PromoteHeaders(Target_Sheet, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"date_key", type date}, {"year_num", Int64.Type}, {"quarter_num", Int64.Type}, {"month_num", Int64.Type}, {"year_month_str", type text}, {"weekday_cn", type text}})
+				in
+				    ChangedType

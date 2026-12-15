@@ -1,0 +1,7 @@
+relationship 75a3b145-49f3-5494-b54b-eb14b3c42707
+	fromColumn: bi_daily_orders_sla.order_date
+	toColumn: bi_dim_date.date_key
+
+relationship 9c801fb5-feae-5fb4-aa75-64d7e1f46070
+	fromColumn: bi_category_daily.order_date
+	toColumn: bi_dim_date.date_key

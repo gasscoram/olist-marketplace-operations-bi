@@ -1,0 +1,62 @@
+table bi_sla_delay_buckets
+	lineageTag: ae97ff2f-beca-5e65-8463-fb58f4e1e407
+
+	column bucket_order
+		dataType: int64
+		formatString: 0
+		lineageTag: cdb74ac0-4e8e-5563-ab11-d4a48ce3c4a4
+		summarizeBy: none
+		sourceColumn: bucket_order
+
+	column delay_bucket
+		dataType: string
+		lineageTag: 3195df8a-9ebe-528e-afb5-bb90df43cd3d
+		sortByColumn: bucket_order
+		summarizeBy: none
+		sourceColumn: delay_bucket
+
+	column orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: 39973328-f71a-5a0a-8802-b79a0e3a5d2d
+		summarizeBy: sum
+		sourceColumn: orders
+
+	column order_share_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: f38197c8-8204-5539-bd7a-da27526b2add
+		summarizeBy: average
+		sourceColumn: order_share_pct
+
+	column avg_review_score
+		dataType: double
+		formatString: 0.00
+		lineageTag: 2a2e6de9-4035-585b-94a7-30efa31068dd
+		summarizeBy: average
+		sourceColumn: avg_review_score
+
+	column bad_review_1_2_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 80060c47-6617-53f4-ae6a-ae69567f3278
+		summarizeBy: average
+		sourceColumn: bad_review_1_2_pct
+
+	column five_star_rate_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: f458df85-e4ac-5639-bea0-7612ec8eb3b8
+		summarizeBy: average
+		sourceColumn: five_star_rate_pct
+
+	partition bi_sla_delay_buckets = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\WeiRenXi\Desktop\workspace\olist-marketplace-operations-bi\data\processed\olist_bi_reporting_pack.xlsx"), null, true),
+				    Target_Sheet = Source{[Item="bi_sla_delay_buckets",Kind="Sheet"]}[Data],
+				    PromotedHeaders = Table.PromoteHeaders(Target_Sheet, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"bucket_order", Int64.Type}, {"delay_bucket", type text}, {"orders", Int64.Type}, {"order_share_pct", type number}, {"avg_review_score", type number}, {"bad_review_1_2_pct", type number}, {"five_star_rate_pct", type number}})
+				in
+				    ChangedType

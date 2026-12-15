@@ -1,0 +1,55 @@
+table bi_seller_pnl_curve
+	lineageTag: 0f3ef604-69fe-5f1e-b752-8ec73e956dab
+
+	column removed_sellers_k
+		dataType: int64
+		formatString: 0
+		lineageTag: 94a24040-1f5e-56b0-84dc-48deb97b912b
+		summarizeBy: none
+		sourceColumn: removed_sellers_k
+
+	column remaining_sellers
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9e3ce2d5-8132-511d-86e2-7728debfb356
+		summarizeBy: sum
+		sourceColumn: remaining_sellers
+
+	column platform_net_profit_brl
+		dataType: double
+		formatString: "R$" #,0
+		lineageTag: edc15f8e-e43c-5f48-a645-df36b40cc659
+		summarizeBy: average
+		sourceColumn: platform_net_profit_brl
+
+	column profit_uplift_brl
+		dataType: double
+		formatString: "R$" #,0
+		lineageTag: c0f7e514-60bd-5333-884a-52d28139bb24
+		summarizeBy: average
+		sourceColumn: profit_uplift_brl
+
+	column profit_uplift_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: aa6f9763-477b-5ec7-9927-6d02c696d7ac
+		summarizeBy: average
+		sourceColumn: profit_uplift_pct
+
+	column removed_gmv_share_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: fd1155c2-f1e0-5c9b-a337-07127329c70e
+		summarizeBy: average
+		sourceColumn: removed_gmv_share_pct
+
+	partition bi_seller_pnl_curve = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\WeiRenXi\Desktop\workspace\olist-marketplace-operations-bi\data\processed\olist_bi_reporting_pack.xlsx"), null, true),
+				    Target_Sheet = Source{[Item="bi_seller_pnl_curve",Kind="Sheet"]}[Data],
+				    PromotedHeaders = Table.PromoteHeaders(Target_Sheet, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"removed_sellers_k", Int64.Type}, {"remaining_sellers", Int64.Type}, {"platform_net_profit_brl", type number}, {"profit_uplift_brl", type number}, {"profit_uplift_pct", type number}, {"removed_gmv_share_pct", type number}})
+				in
+				    ChangedType

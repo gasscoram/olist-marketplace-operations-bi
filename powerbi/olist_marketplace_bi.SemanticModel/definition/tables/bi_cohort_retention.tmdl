@@ -1,0 +1,68 @@
+table bi_cohort_retention
+	lineageTag: b56b0cdb-9321-525c-92f3-f8299df01b66
+
+	column cohort_month
+		dataType: string
+		lineageTag: 4dbb5707-9831-501a-986a-e31570561540
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+	column cohort_users
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1cff47aa-5fbd-58f7-8942-001da0f3067b
+		summarizeBy: sum
+		sourceColumn: cohort_users
+
+	column m1_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 729ad1d5-ad69-5c66-a2e0-8753da146813
+		summarizeBy: average
+		sourceColumn: m1_pct
+
+	column m2_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 8300b9ca-5ea3-5916-8f68-d267447482b9
+		summarizeBy: average
+		sourceColumn: m2_pct
+
+	column m3_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: f5c92b39-2a9a-504d-acd2-6f51d6c3a435
+		summarizeBy: average
+		sourceColumn: m3_pct
+
+	column m4_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: a5ac3736-5b01-55b0-b99e-c533d37f6770
+		summarizeBy: average
+		sourceColumn: m4_pct
+
+	column m5_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 27c41bd3-9b43-5f7e-a499-f5e94d8a690b
+		summarizeBy: average
+		sourceColumn: m5_pct
+
+	column m6_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 803dafdb-9ad0-5cda-a860-984aeec1905b
+		summarizeBy: average
+		sourceColumn: m6_pct
+
+	partition bi_cohort_retention = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\WeiRenXi\Desktop\workspace\olist-marketplace-operations-bi\data\processed\olist_bi_reporting_pack.xlsx"), null, true),
+				    Target_Sheet = Source{[Item="bi_cohort_retention",Kind="Sheet"]}[Data],
+				    PromotedHeaders = Table.PromoteHeaders(Target_Sheet, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"cohort_month", type text}, {"cohort_users", Int64.Type}, {"m1_pct", type number}, {"m2_pct", type number}, {"m3_pct", type number}, {"m4_pct", type number}, {"m5_pct", type number}, {"m6_pct", type number}})
+				in
+				    ChangedType

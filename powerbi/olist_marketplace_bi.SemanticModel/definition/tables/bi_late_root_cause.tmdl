@@ -1,0 +1,47 @@
+table bi_late_root_cause
+	lineageTag: 787ef7a1-d3e3-5ae6-a9a5-6a9d5827ef70
+
+	column late_root_cause
+		dataType: string
+		lineageTag: 6ed8d68d-0b48-5556-aa79-b973ae6d8f35
+		summarizeBy: none
+		sourceColumn: late_root_cause
+
+	column late_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: e3ae54d9-0334-5e10-8bc0-aef9b88127e1
+		summarizeBy: sum
+		sourceColumn: late_orders
+
+	column share_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 889adad5-2eb7-592a-92a8-5cd04a491f0a
+		summarizeBy: average
+		sourceColumn: share_pct
+
+	column avg_delay_days
+		dataType: double
+		formatString: 0.00
+		lineageTag: 889c9939-a95e-52f7-b01c-a8911baf1fcd
+		summarizeBy: average
+		sourceColumn: avg_delay_days
+
+	column avg_review_score
+		dataType: double
+		formatString: 0.00
+		lineageTag: f04aeb76-ee46-587e-b31a-5aca1a91e50a
+		summarizeBy: average
+		sourceColumn: avg_review_score
+
+	partition bi_late_root_cause = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\WeiRenXi\Desktop\workspace\olist-marketplace-operations-bi\data\processed\olist_bi_reporting_pack.xlsx"), null, true),
+				    Target_Sheet = Source{[Item="bi_late_root_cause",Kind="Sheet"]}[Data],
+				    PromotedHeaders = Table.PromoteHeaders(Target_Sheet, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"late_root_cause", type text}, {"late_orders", Int64.Type}, {"share_pct", type number}, {"avg_delay_days", type number}, {"avg_review_score", type number}})
+				in
+				    ChangedType

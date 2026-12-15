@@ -1,0 +1,135 @@
+table bi_seller_scorecard
+	lineageTag: 82e8139f-3e38-5d12-ba72-e70cacc22097
+
+	column seller_id
+		dataType: string
+		lineageTag: ce237765-570d-5752-9e6f-6d2aefee35d8
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	column seller_state
+		dataType: string
+		lineageTag: 2109beda-56ba-5ce9-a0a1-f8d17c2ea73e
+		summarizeBy: none
+		sourceColumn: seller_state
+
+	column order_cnt
+		dataType: int64
+		formatString: #,0
+		lineageTag: 128bd100-e39c-5c35-a5b8-eb8d1cab365c
+		summarizeBy: sum
+		sourceColumn: order_cnt
+
+	column item_cnt
+		dataType: int64
+		formatString: #,0
+		lineageTag: 728bc1c8-d484-555b-8de7-87d8210e78cf
+		summarizeBy: sum
+		sourceColumn: item_cnt
+
+	column seller_gmv
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: 91237193-8dde-54c0-84fd-469591d14940
+		summarizeBy: sum
+		sourceColumn: seller_gmv
+
+	column qualified_gmv
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: 5904c8a7-5cce-5e15-a4d4-33796761d6d7
+		summarizeBy: sum
+		sourceColumn: qualified_gmv
+
+	column delivered_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: c34f0b2e-25ad-5d3c-984c-46cc7fa6b399
+		summarizeBy: sum
+		sourceColumn: delivered_orders
+
+	column late_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: 09f13216-54ee-50a8-87d2-c919675fcb46
+		summarizeBy: sum
+		sourceColumn: late_orders
+
+	column carrier_handed_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: 94afff34-d062-5a44-ab52-5c1c1b887d57
+		summarizeBy: sum
+		sourceColumn: carrier_handed_orders
+
+	column seller_ship_overdue_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: f70dfb0a-59bb-5d12-89b9-d87c03816987
+		summarizeBy: sum
+		sourceColumn: seller_ship_overdue_orders
+
+	column reviewed_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: 99aff0fa-e2bf-55bf-b41f-1054b0de879f
+		summarizeBy: sum
+		sourceColumn: reviewed_orders
+
+	column bad_review_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: a19cf778-6d55-56c4-8d09-8319aa2bdcc0
+		summarizeBy: sum
+		sourceColumn: bad_review_orders
+
+	column score_sum
+		dataType: double
+		formatString: 0
+		lineageTag: 5f07df7c-ab41-5f16-beff-fa2b17559283
+		summarizeBy: sum
+		sourceColumn: score_sum
+
+	column avg_review_score
+		dataType: double
+		formatString: 0.00
+		lineageTag: e63f6aa7-b687-56df-846c-e94dd465a986
+		summarizeBy: average
+		sourceColumn: avg_review_score
+
+	column late_rate_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 854a42bf-7023-5b95-b88c-d39537cc9129
+		summarizeBy: average
+		sourceColumn: late_rate_pct
+
+	column bad_review_1_2_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 0b53269f-51f0-578d-b9cb-b1234fcfd0d7
+		summarizeBy: average
+		sourceColumn: bad_review_1_2_pct
+
+	column seller_tier
+		dataType: string
+		lineageTag: de714e33-8298-590d-9643-f019cdd8d2de
+		summarizeBy: none
+		sourceColumn: seller_tier
+
+	column risk_level
+		dataType: string
+		lineageTag: e011655c-0ca3-5738-a7af-9e448bd87562
+		summarizeBy: none
+		sourceColumn: risk_level
+
+	partition bi_seller_scorecard = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\WeiRenXi\Desktop\workspace\olist-marketplace-operations-bi\data\processed\olist_bi_reporting_pack.xlsx"), null, true),
+				    Target_Sheet = Source{[Item="bi_seller_scorecard",Kind="Sheet"]}[Data],
+				    PromotedHeaders = Table.PromoteHeaders(Target_Sheet, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"seller_id", type text}, {"seller_state", type text}, {"order_cnt", Int64.Type}, {"item_cnt", Int64.Type}, {"seller_gmv", type number}, {"qualified_gmv", type number}, {"delivered_orders", Int64.Type}, {"late_orders", Int64.Type}, {"carrier_handed_orders", Int64.Type}, {"seller_ship_overdue_orders", Int64.Type}, {"reviewed_orders", Int64.Type}, {"bad_review_orders", Int64.Type}, {"score_sum", type number}, {"avg_review_score", type number}, {"late_rate_pct", type number}, {"bad_review_1_2_pct", type number}, {"seller_tier", type text}, {"risk_level", type text}})
+				in
+				    ChangedType

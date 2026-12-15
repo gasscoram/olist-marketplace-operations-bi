@@ -1,0 +1,82 @@
+table bi_state_logistics
+	lineageTag: 8b183a07-4e69-529d-9038-f6e4369f7992
+
+	column customer_state
+		dataType: string
+		lineageTag: f589178c-faf6-555a-b7f3-6867972ca73c
+		summarizeBy: none
+		sourceColumn: customer_state
+
+	column delivered_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: f15a535b-83ba-5efd-bd19-90cd5821fcd9
+		summarizeBy: sum
+		sourceColumn: delivered_orders
+
+	column cross_state_rate_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 342d5cae-c927-5cb1-8b66-a8f2a6542d80
+		summarizeBy: average
+		sourceColumn: cross_state_rate_pct
+
+	column avg_delivery_days
+		dataType: double
+		formatString: 0.00
+		lineageTag: 72b4a2c6-f962-57b6-9c0f-4c6800b9c316
+		summarizeBy: average
+		sourceColumn: avg_delivery_days
+
+	column late_rate_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 9fed1a17-a4ee-558b-82bb-a4d12f7ef700
+		summarizeBy: average
+		sourceColumn: late_rate_pct
+
+	column avg_freight_brl
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: 47803a2b-284c-5d43-99ee-fd3a4f067039
+		summarizeBy: average
+		sourceColumn: avg_freight_brl
+
+	column avg_review_score
+		dataType: double
+		formatString: 0.00
+		lineageTag: 588aa1c3-0a04-5f54-b4ba-abcc7c4925fc
+		summarizeBy: average
+		sourceColumn: avg_review_score
+
+	column bad_review_1_2_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 496d82dd-b808-5584-8805-98aa5735b724
+		summarizeBy: average
+		sourceColumn: bad_review_1_2_pct
+
+	column total_gmv
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: fc304f13-ede2-51f8-b672-2459ac059dd5
+		summarizeBy: sum
+		sourceColumn: total_gmv
+
+	column qualified_gmv
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: 9af39f96-65e4-5daa-a3c3-fc7da8d9ac5d
+		summarizeBy: sum
+		sourceColumn: qualified_gmv
+
+	partition bi_state_logistics = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\WeiRenXi\Desktop\workspace\olist-marketplace-operations-bi\data\processed\olist_bi_reporting_pack.xlsx"), null, true),
+				    Target_Sheet = Source{[Item="bi_state_logistics",Kind="Sheet"]}[Data],
+				    PromotedHeaders = Table.PromoteHeaders(Target_Sheet, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"customer_state", type text}, {"delivered_orders", Int64.Type}, {"cross_state_rate_pct", type number}, {"avg_delivery_days", type number}, {"late_rate_pct", type number}, {"avg_freight_brl", type number}, {"avg_review_score", type number}, {"bad_review_1_2_pct", type number}, {"total_gmv", type number}, {"qualified_gmv", type number}})
+				in
+				    ChangedType

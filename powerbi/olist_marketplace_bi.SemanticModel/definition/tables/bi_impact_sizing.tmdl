@@ -1,0 +1,58 @@
+table bi_impact_sizing
+	lineageTag: 8e654e25-7fb5-583d-b63b-e953863e31b4
+
+	column priority
+		dataType: string
+		lineageTag: c95f19b3-4ed5-5a2a-926a-5601a24b0385
+		summarizeBy: none
+		sourceColumn: priority
+
+	column lever_name
+		dataType: string
+		lineageTag: 8a2a08e1-2ec0-5c1f-a88d-6668bbfc1481
+		summarizeBy: none
+		sourceColumn: lever_name
+
+	column baseline_metric
+		dataType: string
+		lineageTag: 90590d3d-de92-5cb7-ba34-cfb1e4e532a4
+		summarizeBy: none
+		sourceColumn: baseline_metric
+
+	column assumption_base
+		dataType: string
+		lineageTag: 0cf6b270-add4-5d0e-b892-306a08106baa
+		summarizeBy: none
+		sourceColumn: assumption_base
+
+	column conservative_uplift_brl
+		dataType: double
+		formatString: "R$" #,0
+		lineageTag: ab875474-7e20-5791-96cd-f0af6cd13913
+		summarizeBy: sum
+		sourceColumn: conservative_uplift_brl
+
+	column base_uplift_brl
+		dataType: double
+		formatString: "R$" #,0
+		lineageTag: 5b226a6a-fa34-5dc7-93a1-c3572a243c89
+		summarizeBy: sum
+		sourceColumn: base_uplift_brl
+
+	column optimistic_uplift_brl
+		dataType: double
+		formatString: "R$" #,0
+		lineageTag: 663a4f06-dda6-51ac-a094-4359a8f7e451
+		summarizeBy: sum
+		sourceColumn: optimistic_uplift_brl
+
+	partition bi_impact_sizing = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\WeiRenXi\Desktop\workspace\olist-marketplace-operations-bi\data\processed\olist_bi_reporting_pack.xlsx"), null, true),
+				    Target_Sheet = Source{[Item="bi_impact_sizing",Kind="Sheet"]}[Data],
+				    PromotedHeaders = Table.PromoteHeaders(Target_Sheet, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"priority", type text}, {"lever_name", type text}, {"baseline_metric", type text}, {"assumption_base", type text}, {"conservative_uplift_brl", type number}, {"base_uplift_brl", type number}, {"optimistic_uplift_brl", type number}})
+				in
+				    ChangedType

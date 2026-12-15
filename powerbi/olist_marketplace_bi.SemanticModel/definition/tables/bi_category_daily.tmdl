@@ -1,0 +1,101 @@
+table bi_category_daily
+	lineageTag: 516297de-015e-58d1-95b8-af8c57315a2a
+
+	column order_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 78fc478c-a5de-50a8-97fb-d114ffa09d24
+		summarizeBy: none
+		sourceColumn: order_date
+
+	column order_year_month
+		dataType: string
+		lineageTag: 4f61d730-d71c-59ca-907e-82d8c6c55f0c
+		summarizeBy: none
+		sourceColumn: order_year_month
+
+	column category_en
+		dataType: string
+		lineageTag: 47db7015-1428-5f16-ae82-ffcbfb1942a3
+		summarizeBy: none
+		sourceColumn: category_en
+
+	column customer_state
+		dataType: string
+		lineageTag: 9e6f041e-eb6f-5eaa-9ad3-08013a6e7145
+		summarizeBy: none
+		sourceColumn: customer_state
+
+	column item_cnt
+		dataType: int64
+		formatString: #,0
+		lineageTag: be2f913e-4d86-54b3-bae4-38ab26546439
+		summarizeBy: sum
+		sourceColumn: item_cnt
+
+	column item_gmv
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: e8d530fe-7c0b-593b-888b-9ea33bc7ebf4
+		summarizeBy: sum
+		sourceColumn: item_gmv
+
+	column qualified_gmv
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: f8017634-ff24-529a-973d-89d158bf114a
+		summarizeBy: sum
+		sourceColumn: qualified_gmv
+
+	column freight_total
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: 24c3b7c4-22f9-52bb-b54b-707bd3acaf37
+		summarizeBy: sum
+		sourceColumn: freight_total
+
+	column delivered_items
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0d98e8a6-a2f6-5f3b-9181-f8e223c85844
+		summarizeBy: sum
+		sourceColumn: delivered_items
+
+	column late_items
+		dataType: int64
+		formatString: #,0
+		lineageTag: 20db176b-f3ba-5f18-a49f-7163708a4827
+		summarizeBy: sum
+		sourceColumn: late_items
+
+	column reviewed_items
+		dataType: int64
+		formatString: #,0
+		lineageTag: d4ab92f9-e0cc-5740-a175-8894c0c9fc99
+		summarizeBy: sum
+		sourceColumn: reviewed_items
+
+	column bad_review_items
+		dataType: int64
+		formatString: #,0
+		lineageTag: 936481d3-3302-5d8a-a69d-74b43334d201
+		summarizeBy: sum
+		sourceColumn: bad_review_items
+
+	column score_sum
+		dataType: double
+		formatString: 0
+		lineageTag: b2cf61c2-f195-55ea-82aa-cd07adc9e9af
+		summarizeBy: sum
+		sourceColumn: score_sum
+
+	partition bi_category_daily = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\WeiRenXi\Desktop\workspace\olist-marketplace-operations-bi\data\processed\olist_bi_reporting_pack.xlsx"), null, true),
+				    Target_Sheet = Source{[Item="bi_category_daily",Kind="Sheet"]}[Data],
+				    PromotedHeaders = Table.PromoteHeaders(Target_Sheet, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"order_date", type date}, {"order_year_month", type text}, {"category_en", type text}, {"customer_state", type text}, {"item_cnt", Int64.Type}, {"item_gmv", type number}, {"qualified_gmv", type number}, {"freight_total", type number}, {"delivered_items", Int64.Type}, {"late_items", Int64.Type}, {"reviewed_items", Int64.Type}, {"bad_review_items", Int64.Type}, {"score_sum", type number}})
+				in
+				    ChangedType

@@ -1,0 +1,76 @@
+table bi_product_weight_sla
+	lineageTag: 07b06275-41ea-54a6-ba2f-eae8ebbc7f6e
+
+	column weight_band
+		dataType: string
+		lineageTag: 80253b5a-1185-5db3-8af1-d5e8ae776a2b
+		sortByColumn: band_order
+		summarizeBy: none
+		sourceColumn: weight_band
+
+	column band_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 6fcf205e-f06d-5ed2-bf7d-8f764f5979d1
+		summarizeBy: none
+		sourceColumn: band_order
+
+	column items
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2304a564-9bb7-50cf-ab7e-7495c4255970
+		summarizeBy: sum
+		sourceColumn: items
+
+	column avg_price_brl
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: c1087ad8-bb23-5405-bd63-a2298d40bb59
+		summarizeBy: average
+		sourceColumn: avg_price_brl
+
+	column avg_freight_brl
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: b72706d0-f178-589a-8c2d-0d41a1da0576
+		summarizeBy: average
+		sourceColumn: avg_freight_brl
+
+	column freight_to_price_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 3f830125-29ed-522e-8e42-9d59fccd44a6
+		summarizeBy: average
+		sourceColumn: freight_to_price_pct
+
+	column avg_delivery_days
+		dataType: double
+		formatString: 0.00
+		lineageTag: a393aa05-5b6b-5ab8-a4e8-41c3119b8f0b
+		summarizeBy: average
+		sourceColumn: avg_delivery_days
+
+	column late_rate_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: b54ea102-d004-517f-ae12-7e92f82bc113
+		summarizeBy: average
+		sourceColumn: late_rate_pct
+
+	column bad_review_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 820472b7-f8dd-5b3a-9c40-90efb69b6b35
+		summarizeBy: average
+		sourceColumn: bad_review_pct
+
+	partition bi_product_weight_sla = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\WeiRenXi\Desktop\workspace\olist-marketplace-operations-bi\data\processed\olist_bi_reporting_pack.xlsx"), null, true),
+				    Target_Sheet = Source{[Item="bi_product_weight_sla",Kind="Sheet"]}[Data],
+				    PromotedHeaders = Table.PromoteHeaders(Target_Sheet, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"weight_band", type text}, {"band_order", Int64.Type}, {"items", Int64.Type}, {"avg_price_brl", type number}, {"avg_freight_brl", type number}, {"freight_to_price_pct", type number}, {"avg_delivery_days", type number}, {"late_rate_pct", type number}, {"bad_review_pct", type number}})
+				in
+				    ChangedType

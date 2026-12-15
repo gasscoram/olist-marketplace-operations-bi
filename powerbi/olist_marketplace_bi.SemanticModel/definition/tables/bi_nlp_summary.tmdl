@@ -1,0 +1,54 @@
+table bi_nlp_summary
+	lineageTag: a3de0047-c358-59bc-a3b2-eb07d772207f
+
+	column complaint_reason
+		dataType: string
+		lineageTag: 3ec06da0-b937-5634-8336-26670e5410ab
+		summarizeBy: none
+		sourceColumn: complaint_reason
+
+	column review_cnt
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3e3b52fa-f421-5021-9789-606022e9c0d9
+		summarizeBy: sum
+		sourceColumn: review_cnt
+
+	column share_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: b7190a10-c51f-5fde-b2d6-e4cb3532a415
+		summarizeBy: average
+		sourceColumn: share_pct
+
+	column late_delivery_rate_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: b413238a-ceaf-511c-ab49-1821ca99dd94
+		summarizeBy: average
+		sourceColumn: late_delivery_rate_pct
+
+	column avg_order_gmv
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: 7684f8dd-3943-5bc1-9c2d-dd96d67845b9
+		summarizeBy: average
+		sourceColumn: avg_order_gmv
+
+	column avg_sentiment_score
+		dataType: double
+		formatString: 0.000
+		lineageTag: e61d7397-c68e-55d8-8f15-5ad639ad8e63
+		summarizeBy: average
+		sourceColumn: avg_sentiment_score
+
+	partition bi_nlp_summary = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\WeiRenXi\Desktop\workspace\olist-marketplace-operations-bi\data\processed\olist_bi_reporting_pack.xlsx"), null, true),
+				    Target_Sheet = Source{[Item="bi_nlp_summary",Kind="Sheet"]}[Data],
+				    PromotedHeaders = Table.PromoteHeaders(Target_Sheet, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"complaint_reason", type text}, {"review_cnt", Int64.Type}, {"share_pct", type number}, {"late_delivery_rate_pct", type number}, {"avg_order_gmv", type number}, {"avg_sentiment_score", type number}})
+				in
+				    ChangedType

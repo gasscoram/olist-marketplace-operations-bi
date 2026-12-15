@@ -1,0 +1,61 @@
+table bi_rfm_segments
+	lineageTag: 132ec6e9-e56a-52da-b4bb-190c24d839d5
+
+	column rfm_segment
+		dataType: string
+		lineageTag: 35215acf-4cb2-5bc0-b8f0-f8eb45f46209
+		summarizeBy: none
+		sourceColumn: rfm_segment
+
+	column user_cnt
+		dataType: int64
+		formatString: #,0
+		lineageTag: 07bcef1f-c801-5e61-9bee-37e7390fb5eb
+		summarizeBy: sum
+		sourceColumn: user_cnt
+
+	column user_share_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 2a4933bf-5a85-528a-afbd-7e9ffa8ac8a4
+		summarizeBy: average
+		sourceColumn: user_share_pct
+
+	column total_gmv_brl
+		dataType: double
+		formatString: "R$" #,0
+		lineageTag: 0a730285-6676-5b71-850f-6d9dec0a1604
+		summarizeBy: sum
+		sourceColumn: total_gmv_brl
+
+	column gmv_share_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: d516b6bf-611b-5676-b579-7f2bce994a1f
+		summarizeBy: average
+		sourceColumn: gmv_share_pct
+
+	column avg_recency_days
+		dataType: double
+		formatString: 0.0
+		lineageTag: 896b2180-e26a-5334-b13f-8aebceff5800
+		summarizeBy: average
+		sourceColumn: avg_recency_days
+
+	column avg_monetary_brl
+		dataType: double
+		formatString: "R$" #,0.00
+		lineageTag: 7ca51811-cdca-5b08-8c2e-30484b42f8b0
+		summarizeBy: average
+		sourceColumn: avg_monetary_brl
+
+	partition bi_rfm_segments = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\WeiRenXi\Desktop\workspace\olist-marketplace-operations-bi\data\processed\olist_bi_reporting_pack.xlsx"), null, true),
+				    Target_Sheet = Source{[Item="bi_rfm_segments",Kind="Sheet"]}[Data],
+				    PromotedHeaders = Table.PromoteHeaders(Target_Sheet, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"rfm_segment", type text}, {"user_cnt", Int64.Type}, {"user_share_pct", type number}, {"total_gmv_brl", type number}, {"gmv_share_pct", type number}, {"avg_recency_days", type number}, {"avg_monetary_brl", type number}})
+				in
+				    ChangedType
